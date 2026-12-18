@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1db954">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>SM800E • Spotify Studio Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <div class="spotify-shell" id="app-shell">
+    <!-- Left Sidebar (Desktop Spotify Nav) -->
+    <aside class="spotify-sidebar">
+      <div class="sidebar-card brand-card">
+        <div class="sp-logo-badge">
+          <span class="sp-waves">
+            <i></i><i></i><i></i>
+          </span>
+        </div>
+        <div>
+          <h1 class="brand-title">SM800E</h1>
+          <p class="brand-subtitle" data-i18n="subtitle">Smart Audio Studio</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-card nav-card" role="tablist" aria-label="Studio Navigation">
+        <button class="sp-nav-item main-tab active" data-tab="console" role="tab" aria-selected="true">
+          <svg class="hgi-svg" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+          <span data-i18n="tabConsole">Console</span>
+        </button>
+        <button class="sp-nav-item main-tab" data-tab="smart" role="tab" aria-selected="false">
+          <svg class="hgi-svg" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+          <span data-i18n="tabSmart">Smart AI</span>
+          <span class="tab-live-dot" id="tab-live-dot"></span>
+        </button>
+        <button class="sp-nav-item main-tab" data-tab="library" role="tab" aria-selected="false">
+          <svg class="hgi-svg" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM10 19V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2M16 7l3.5 12"/></svg>
+          <span data-i18n="tabLibrary">Your Library</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card playlist-card">
+        <div class="sidebar-section-title" data-i18n="presetsLabel">SOUND PRESETS</div>
+        <div class="sidebar-playlists">
+          <button class="sp-playlist-row preset-chip" data-preset="speech">
+            <span class="pl-art art-speech"><svg class="hgi-svg sm" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+            <span data-i18n="profSpeech">Speech</span>
+          </button>
+          <button class="sp-playlist-row preset-chip" data-preset="announcement">
+            <span class="pl-art art-announce"><svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M18 8a3 3 0 0 1 0 6M4 10v4a2 2 0 0 0 2 2h2l6 3V5L8 8H6a2 2 0 0 0-2 2Z"/></svg></span>
+            <span data-i18n="profAnnouncement">Announcement</span>
+          </button>
+          <button class="sp-playlist-row preset-chip" data-preset="singing">
+            <span class="pl-art art-singing"><svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+            <span data-i18n="profSinging">Singing</span>
+          </button>
+          <button class="sp-playlist-row preset-chip" data-preset="nasheed">
+            <span class="pl-art art-nasheed"><svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span>
+            <span data-i18n="profNasheed">Nasheed</span>
+          </button>
+          <button class="sp-playlist-row preset-chip" data-preset="music">
+            <span class="pl-art art-music"><svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg></span>
+            <span data-i18n="profMusic">Music</span>
+          </button>
+          <button class="sp-playlist-row preset-chip" data-preset="outdoor">
+            <span class="pl-art art-outdoor"><svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></span>
+            <span data-i18n="profOutdoor">Outdoor Events</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <div class="spotify-main">
+      <div class="hero-gradient-bg" aria-hidden="true"></div>
+
+      <!-- Creative Spotify Glass Header -->
+      <header class="sp-topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand-mini">
+            <div class="sp-logo-mini">
+              <span class="sp-waves"><i></i><i></i><i></i></span>
+            </div>
+            <div class="mobile-brand-text">
+              <strong>SM800E</strong>
+              <span>STUDIO</span>
+            </div>
+          </div>
+          <span class="topbar-status" id="topbar-live-badge">
+            <span class="status-indicator" id="mic-status-led"></span>
+            <span id="mic-status-text" data-i18n="micIdle">Standby</span>
+          </span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="sp-install-btn" id="btn-install" title="Install App for Offline Use">
+            <svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span data-i18n="installBtn">Install</span>
+          </button>
+          <button class="sp-pill-btn icon-only" id="btn-lock" title="Lock Studio" aria-label="Lock Studio">
+            <svg class="hgi-svg sm" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+          <button class="sp-pill-btn icon-only danger" id="btn-reset" title="Reset Mixer" aria-label="Reset Mixer">
+            <svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
+          </button>
+          <button class="sp-pill-btn icon-only" id="btn-fullscreen" title="Fullscreen" aria-label="Fullscreen">
+            <svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           TAB 1: CONSOLE
+           ===================================================== -->
+      <section class="tab-pane active" id="pane-console" role="tabpanel">
+        <!-- Spotify-style Quick Presets 6-card Grid -->
+        <div class="sp-quick-grid">
+          <button class="sp-quick-card preset-chip" data-preset="speech">
+            <span class="quick-art art-speech"><svg class="hgi-svg" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+            <span class="quick-title" data-i18n="profSpeech">Speech</span>
+          </button>
+          <button class="sp-quick-card preset-chip" data-preset="announcement">
+            <span class="quick-art art-announce"><svg class="hgi-svg" viewBox="0 0 24 24"><path d="M18 8a3 3 0 0 1 0 6M4 10v4a2 2 0 0 0 2 2h2l6 3V5L8 8H6a2 2 0 0 0-2 2Z"/></svg></span>
+            <span class="quick-title" data-i18n="profAnnouncement">Announcement</span>
+          </button>
+          <button class="sp-quick-card preset-chip" data-preset="singing">
+            <span class="quick-art art-singing"><svg class="hgi-svg" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+            <span class="quick-title" data-i18n="profSinging">Singing</span>
+          </button>
+          <button class="sp-quick-card preset-chip" data-preset="nasheed">
+            <span class="quick-art art-nasheed"><svg class="hgi-svg" viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span>
+            <span class="quick-title" data-i18n="profNasheed">Nasheed</span>
+          </button>
+          <button class="sp-quick-card preset-chip" data-preset="music">
+            <span class="quick-art art-music"><svg class="hgi-svg" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg></span>
+            <span class="quick-title" data-i18n="profMusic">Music</span>
+          </button>
+          <button class="sp-quick-card preset-chip" data-preset="outdoor">
+            <span class="quick-art art-outdoor"><svg class="hgi-svg" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></span>
+            <span class="quick-title" data-i18n="profOutdoor">Outdoor Events</span>
+          </button>
+        </div>
+
+        <!-- Mobile Quick Channel Jump Bar -->
+        <div class="mobile-ch-nav" id="mobile-ch-nav" aria-label="Quick Channel Jump">
+          <button class="m-ch-pill active" data-jump="1">CH 1</button>
+          <button class="m-ch-pill" data-jump="2">CH 2</button>
+          <button class="m-ch-pill" data-jump="3">CH 3</button>
+          <button class="m-ch-pill" data-jump="4">CH 4</button>
+          <button class="m-ch-pill" data-jump="5">CH 5</button>
+          <button class="m-ch-pill" data-jump="6">CH 6</button>
+          <button class="m-ch-pill" data-jump="7">CH 7</button>
+          <button class="m-ch-pill" data-jump="8">CH 8</button>
+          <button class="m-ch-pill master-pill" data-jump="master">MASTER</button>
+        </div>
+
+        <!-- Stranger SM800E Console -->
+        <main class="mixer-chassis" id="mixer-console">
+          <div class="mixer-surface" id="mixer-surface">
+            <div class="channels-rack" id="channels-container"></div>
+
+            <aside class="master-section" id="master-section">
+              <div class="master-header">
+                <span class="master-badge">MASTER / FX</span>
+                <span class="model-silk">SM800E</span>
+              </div>
+
+              <div class="io-patchbay">
+                <div class="io-group">
+                  <span class="io-label">MAIN OUT</span>
+                  <div class="jack-pair">
+                    <div class="trs-jack" title="Main Out Left"><span>L</span></div>
+                    <div class="trs-jack" title="Main Out Right"><span>R</span></div>
+                  </div>
+                </div>
+                <div class="io-group">
+                  <span class="io-label">SEND</span>
+                  <div class="trs-jack single" title="FX Send"><span>S</span></div>
+                </div>
+                <div class="io-group">
+                  <span class="io-label">RETURN</span>
+                  <div class="trs-jack single" title="FX Return"><span>R</span></div>
+                </div>
+              </div>
+
+              <div class="output-level-box">
+                <span class="section-silk">OUTPUT LEVEL</span>
+                <div class="vu-meters" id="master-vu-meters">
+                  <div class="vu-col">
+                    <div class="vu-leds" id="vu-left"></div>
+                    <span>L</span>
+                  </div>
+                  <div class="vu-scale">
+                    <span>+6</span><span>0</span><span>-6</span><span>-12</span><span>-24</span>
+                  </div>
+                  <div class="vu-col">
+                    <div class="vu-leds" id="vu-right"></div>
+                    <span>R</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="master-knobs-grid" id="master-knobs-container"></div>
+            </aside>
+          </div>
+        </main>
+      </section>
+
+      <!-- =====================================================
+           TAB 2: SMART AI
+           ===================================================== -->
+      <section class="tab-pane" id="pane-smart" role="tabpanel">
+        <!-- Spotify Artist-Style Hero Control Bar -->
+        <div class="sp-smart-hero">
+          <div class="hero-play-group">
+            <button class="sp-play-btn" id="btn-listen" aria-label="Start or Stop Listening">
+              <svg class="hgi-svg play-svg" id="listen-play-icon" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+            </button>
+            <div>
+              <h2 class="hero-title" id="listen-label" data-i18n="startListening">Start Listening</h2>
+              <p class="hero-sub" data-i18n="recWaiting">Analyse live room or wired mixer audio in real time.</p>
+            </div>
+          </div>
+
+          <div class="hero-controls-right">
+            <div class="mode-switcher" role="group" aria-label="Interaction Modes">
+              <button class="mode-btn active" data-mode="live" id="mode-live">
+                <span class="mode-dot"></span>
+                <span data-i18n="modeLive">LIVE</span>
+              </button>
+              <button class="mode-btn" data-mode="smart" id="mode-smart">
+                <span class="mode-dot"></span>
+                <span data-i18n="modeSmart">SMART SETUP</span>
+              </button>
+              <button class="mode-btn" data-mode="manual" id="mode-manual">
+                <span class="mode-dot"></span>
+                <span data-i18n="modeManual">MANUAL</span>
+              </button>
+            </div>
+
+            <div class="target-selectors">
+              <label class="selector-group">
+                <span data-i18n="targetChannel">CH</span>
+                <select id="target-channel-select" class="studio-select">
+                  <option value="1">CH 1</option>
+                  <option value="2">CH 2</option>
+                  <option value="3">CH 3</option>
+                  <option value="4">CH 4</option>
+                  <option value="5">CH 5</option>
+                  <option value="6">CH 6</option>
+                  <option value="7">CH 7</option>
+                  <option value="8">CH 8</option>
+                </select>
+              </label>
+              <label class="selector-group">
+                <span data-i18n="audioProfile">Profile</span>
+                <select id="profile-select" class="studio-select">
+                  <option value="auto" data-i18n="profAuto">Auto Detect</option>
+                  <option value="speech" data-i18n="profSpeech">Speech</option>
+                  <option value="announcement" data-i18n="profAnnouncement">Announcement</option>
+                  <option value="singing" data-i18n="profSinging">Singing</option>
+                  <option value="nasheed" data-i18n="profNasheed">Nasheed</option>
+                  <option value="music" data-i18n="profMusic">Music</option>
+                  <option value="outdoor" data-i18n="profOutdoor">Outdoor Events</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-deck">
+          <div class="sp-card">
+            <div class="canvas-grid">
+              <div class="canvas-box">
+                <div class="canvas-label">
+                  <span data-i18n="waveformLabel">LIVE WAVEFORM</span>
+                  <span id="rms-readout" class="mono-val">-∞ dBFS</span>
+                </div>
+                <canvas id="waveform-canvas" width="420" height="120"></canvas>
+              </div>
+              <div class="canvas-box">
+                <div class="canvas-label">
+                  <span data-i18n="spectrumLabel">FREQUENCY SPECTRUM</span>
+                  <span id="centroid-readout" class="mono-val">-- Hz</span>
+                </div>
+                <canvas id="spectrum-canvas" width="420" height="120"></canvas>
+              </div>
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="telemetry-item">
+                <span class="t-label" data-i18n="inputLevel">INPUT LEVEL</span>
+                <div class="meter-track-h">
+                  <div class="meter-fill-h" id="input-meter-bar"></div>
+                </div>
+                <span class="t-val" id="peak-readout">PEAK: -∞ dB</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="t-label" data-i18n="peakDetect">PEAK CLIP</span>
+                <div class="clip-badge" id="clip-indicator">OK</div>
+              </div>
+              <div class="telemetry-item">
+                <span class="t-label" data-i18n="noiseAssess">NOISE FLOOR</span>
+                <span class="t-val" id="noise-readout">-- dB (Quiet)</span>
+              </div>
+              <div class="telemetry-item bands-item">
+                <span class="t-label" data-i18n="freqBalance">LOW / MID / HIGH</span>
+                <div class="band-bars">
+                  <div class="band-col"><div class="band-bar" id="band-low"></div><span>L</span></div>
+                  <div class="band-col"><div class="band-bar" id="band-mid"></div><span>M</span></div>
+                  <div class="band-col"><div class="band-bar" id="band-high"></div><span>H</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="recTitle">SMART RECOMMENDATIONS</h2>
+                <p class="panel-sub" id="rec-summary" data-i18n="recWaiting">Start listening or run Smart Setup to analyse audio.</p>
+              </div>
+              <button class="sp-green-btn" id="btn-apply-rec" disabled>
+                <span data-i18n="applyRec">Apply to Console</span>
+              </button>
+            </div>
+
+            <div class="rec-table-wrap">
+              <table class="rec-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colParam">PARAM</th>
+                    <th data-i18n="colCurrent">VIRTUAL</th>
+                    <th data-i18n="colRec">SUGGESTED</th>
+                    <th data-i18n="colDir">ACTION</th>
+                    <th data-i18n="colReason">ANALYSIS REASON</th>
+                  </tr>
+                </thead>
+                <tbody id="rec-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 3: YOUR LIBRARY
+           ===================================================== -->
+      <section class="tab-pane" id="pane-library" role="tabpanel">
+        <div class="library-grid">
+          <div class="sp-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="saveTitle">SAVE CUSTOM SETUP</h2>
+                <p class="panel-sub" data-i18n="saveSub">Store your current 8-channel & master configuration.</p>
+              </div>
+              <button class="sp-pill-btn green-outline" id="btn-pdf" data-i18n="pdfBtn">Export PDF</button>
+            </div>
+
+            <div class="save-form-row">
+              <input type="text" id="save-name-input" class="save-name-input" placeholder="Setup name (e.g. Friday Speech)...">
+              <button class="sp-green-btn" id="btn-save-inline" data-i18n="saveBtn">Save</button>
+            </div>
+
+            <div class="library-list" id="saved-list"></div>
+          </div>
+
+          <div class="sp-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="historyTitle">SETUP HISTORY</h2>
+                <p class="panel-sub" data-i18n="historySub">Recent presets and Smart AI snapshots.</p>
+              </div>
+            </div>
+            <div class="library-list" id="history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="studio-footer">
+        <p data-i18n="physicalDisclaimer">
+          Note: This assistant analyses audio and visually demonstrates recommended knob & fader positions. The physical Stranger SM800E mixer must be operated manually.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (Spotify Mobile Style) -->
+    <nav class="mobile-bottom-nav" role="tablist" aria-label="Mobile Navigation">
+      <button class="mb-nav-btn main-tab active" data-tab="console" role="tab">
+        <svg class="hgi-svg" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+        <span data-i18n="tabConsole">Console</span>
+      </button>
+      <button class="mb-nav-btn main-tab" data-tab="smart" role="tab">
+        <svg class="hgi-svg" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+        <span data-i18n="tabSmart">Smart AI</span>
+      </button>
+      <button class="mb-nav-btn main-tab" data-tab="library" role="tab">
+        <svg class="hgi-svg" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM10 19V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2M16 7l3.5 12"/></svg>
+        <span data-i18n="tabLibrary">Library</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Floating Knob Tooltip -->
+  <div id="knob-tooltip" class="knob-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Print-only PDF Report Section -->
+  <section id="print-report" class="print-report"></section>
+
+  <!-- Studio Passcode Lock Screen (PIN: 340) -->
+  <div id="lock-screen" class="lock-screen active" role="dialog" aria-modal="true" aria-label="Studio Lock">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-icon-ring">
+        <svg class="hgi-svg" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h2 class="lock-title">SM800E STUDIO</h2>
+      <p class="lock-sub" id="lock-sub">Enter 3-digit passcode to unlock</p>
+
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="pin-keypad" id="pin-keypad">
+        <button class="pin-key" data-key="1">1</button>
+        <button class="pin-key" data-key="2">2</button>
+        <button class="pin-key" data-key="3">3</button>
+        <button class="pin-key" data-key="4">4</button>
+        <button class="pin-key" data-key="5">5</button>
+        <button class="pin-key" data-key="6">6</button>
+        <button class="pin-key" data-key="7">7</button>
+        <button class="pin-key" data-key="8">8</button>
+        <button class="pin-key" data-key="9">9</button>
+        <button class="pin-key fn-key" data-key="clear">CLR</button>
+        <button class="pin-key" data-key="0">0</button>
+        <button class="pin-key fn-key" data-key="back" aria-label="Backspace">
+          <svg class="hgi-svg sm" viewBox="0 0 24 24"><path d="M21 6H9l-6 6 6 6h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2ZM17 10l-4 4m0-4 4 4"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>
